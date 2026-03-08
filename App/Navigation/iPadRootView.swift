@@ -13,7 +13,6 @@ struct iPadRootView: View {
     @State private var activeRoute: AppRoute?
 
     var body: some View {
-        #if os(iOS)
             MainWorkspaceView(
                 viewModel: viewModel,
 //                onHistory: {
@@ -24,6 +23,7 @@ struct iPadRootView: View {
                 },
                 onOpenProfile: { navigateTo(.userProfile) }
             )
+                #if os(iOS)
             .fullScreenCover(item: $activeRoute) { destination in
                 switch destination {
                 case .scanner:

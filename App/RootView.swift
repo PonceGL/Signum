@@ -12,12 +12,7 @@ struct RootView: View {
     @StateObject private var workspaceViewModel = WorkspaceViewModel()
 
     var body: some View {
-        #if os(macOS)
-            MacRootView(viewModel: workspaceViewModel)
-        #else
-            iPadRootView(viewModel: workspaceViewModel)
-        #endif
-
+        iPadRootView(viewModel: workspaceViewModel)
     }
 
 }

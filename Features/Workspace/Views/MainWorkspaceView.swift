@@ -57,44 +57,26 @@ struct MainWorkspaceView: View {
     }
 
     var body: some View {
-        Group {
-            #if os(macOS)
-                HSplitView {
-                    if !viewModel.documents.isEmpty {
-                        sidebarView
-                    }
-
-                    detailView
-
-                    if isInspectorPresented && viewModel.selectedDocument != nil
-                    {
-                        inspectorView
-                            .frame(minWidth: LayoutConfig.sideBarWidth.ideal)
-                    }
-                }
-            #else
-                NavigationSplitView(columnVisibility: $columnVisibility) {
-                    sidebarView
-                        .navigationSplitViewColumnWidth(
-                            min: LayoutConfig.sideBarWidth.min,
-                            ideal: LayoutConfig.sideBarWidth.ideal,
-                            max: LayoutConfig.sideBarWidth.max
-                        )
-                } detail: {
-                    detailView
-                }
-                .inspector(isPresented: inspectorBinding) {
-                    inspectorView
-                        .navigationSplitViewColumnWidth(
-                            min: LayoutConfig.sideBarWidth.min,
-                            ideal: LayoutConfig.sideBarWidth.ideal,
-                            max: LayoutConfig.sideBarWidth.max
-                        )
-                        .presentationDetents([.medium, .large])
-                }
-                .navigationSplitViewStyle(.balanced)
-            #endif
+        NavigationSplitView(columnVisibility: $columnVisibility) {
+            sidebarView
+                .navigationSplitViewColumnWidth(
+                    min: LayoutConfig.sideBarWidth.min,
+                    ideal: LayoutConfig.sideBarWidth.ideal,
+                    max: LayoutConfig.sideBarWidth.max
+                )
+        } detail: {
+            detailView
         }
+        .inspector(isPresented: inspectorBinding) {
+            inspectorView
+                .navigationSplitViewColumnWidth(
+                    min: LayoutConfig.sideBarWidth.min,
+                    ideal: LayoutConfig.sideBarWidth.ideal,
+                    max: LayoutConfig.sideBarWidth.max
+                )
+                .presentationDetents([.medium, .large])
+        }
+        .navigationSplitViewStyle(.balanced)
         .applyWorkspaceBehavior(
             viewModel: viewModel,
             columnVisibility: $columnVisibility,
@@ -214,6 +196,7 @@ extension MainWorkspaceView {
             viewModel: viewModel,
             isFileImporterPresented: $isFileImporterPresented
         )
+        .padding(.leading, viewModel.selectedDocument == nil ? 0 : 1)
         .frame(
             minWidth: LayoutConfig.mainContentWidth.min,
             idealWidth: LayoutConfig.mainContentWidth.ideal,
