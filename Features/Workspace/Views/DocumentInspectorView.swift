@@ -88,10 +88,10 @@ struct DocumentInspectorView: View {
         .onAppear {
             editedName = document.userEditedName
         }
-        .onSignumChange(of: document.userEditedName) { _, newValue in
+        .onChange(of: document.userEditedName) { oldValue, newValue in
             editedName = newValue
         }
-        .onSignumChange(of: document.id) { _, newValue in
+        .onChange(of: document.id) { oldValue, newValue in
             editedName = document.userEditedName
         }
     }
@@ -102,3 +102,4 @@ struct DocumentInspectorView: View {
     return DocumentInspectorView(document: doc, viewModel: WorkspaceViewModel())
         .frame(width: 300)
 }
+

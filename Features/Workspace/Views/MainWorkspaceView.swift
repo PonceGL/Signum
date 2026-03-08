@@ -129,7 +129,7 @@ struct MainWorkspaceView: View {
                 }
             )
         }
-        .onSignumChange(of: viewModel.shouldOpenFileImporter) { _, newValue in
+        .onChange(of: viewModel.shouldOpenFileImporter) { oldValue, newValue in
             if newValue {
                 isFileImporterPresented = true
                 viewModel.shouldOpenFileImporter = false
@@ -278,3 +278,4 @@ extension MainWorkspaceView {
 
     return MainWorkspaceView(viewModel: vm)
 }
+

@@ -42,7 +42,7 @@ struct WorkspaceBehaviorModifier: ViewModifier {
                 allowsMultipleSelection: allowsMultipleSelection,
                 onCompletion: onImport
             )
-            .onSignumChange(of: viewModel.documents.count) { _, newValue in
+            .onChange(of: viewModel.documents.count) { oldValue, newValue in
                 updateVisibility(isEmpty: newValue == 0)
             }
             .onAppear {
@@ -81,3 +81,4 @@ extension View {
         )
     }
 }
+
